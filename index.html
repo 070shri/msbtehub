@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSBTE Study Hub - Diploma Education Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ffeb3b;
+        }
+
+        /* Main Content */
+        main {
+            min-height: 80vh;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><rect fill="%23f0f0f0" width="1000" height="300"/><text x="50%" y="50%" text-anchor="middle" font-family="Arial" font-size="40" fill="%23ccc">Educational Background</text></svg>');
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: #ffeb3b;
+            color: #333;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            padding: 3rem 0;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Forms */
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Resource Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-btn {
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.2rem;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">MSBTE Study Hub</div>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('about')">About Us</a></li>
+                    <li><a href="#" onclick="showSection('services')">Services</a></li>
+                    <li><a href="#" onclick="showSection('question-papers')">Question Papers</a></li>
+                    <li><a href="#" onclick="showSection('syllabus')">Syllabus</a></li>
+                    <li><a href="#" onclick="showSection('videos')">Videos</a></li>
+                    <li><a href="#" onclick="showSection('study-resources')">Study Resources</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Welcome to MSBTE Study Hub</h1>
+                    <p>Your one-stop destination for diploma education resources from 1st to 6th semester</p>
+                    <a href="#" onclick="showSection('services')" class="cta-button">Explore Our Services</a>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="section-header">
+                    <h2>Empowering Diploma Students</h2>
+                    <p>We provide comprehensive study materials for Computer Engineering (CO), Information Technology (IF), and Electronics & Telecommunication (EJ) students.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📚</div>
+                        <h3>Question Papers</h3>
+                        <p>Access previous years' question papers for better exam preparation</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3>Syllabus</h3>
+                        <p>Complete syllabus coverage for all semesters and branches</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎥</div>
+                        <h3>Video Lectures</h3>
+                        <p>Comprehensive video tutorials on important topics</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3>Study Resources</h3>
+                        <p>Notes, reference materials, and study guides</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About Us</h2>
+                    <p>Dedicated to excellence in diploma education</p>
+                </div>
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                        MSBTE Study Hub is a comprehensive educational platform designed specifically for Maharashtra State Board of Technical Education (MSBTE) diploma students. We understand the challenges students face in accessing quality study materials and have created this platform to bridge that gap.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                        Our mission is to provide easy access to essential study resources including question papers, syllabus, video lectures, and study materials for Computer Engineering, Information Technology, and Electronics & Telecommunication branches across all six semesters.
+                    </p>
+                    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #667eea; margin-bottom: 1rem;">Our Vision</h3>
+                        <p>To become the leading educational resource platform for MSBTE diploma students, fostering academic excellence and career success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Services</h2>
+                    <p>Comprehensive educational resources for your academic journey</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📚</div>
+                        <h3>Question Paper Bank</h3>
+                        <p>Extensive collection of previous years' question papers for all branches and semesters. Practice with real exam patterns and improve your preparation.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3>Complete Syllabus</h3>
+                        <p>Updated syllabus for CO, IF, and EJ branches covering all six semesters with detailed course outcomes and learning objectives.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎥</div>
+                        <h3>Video Tutorials</h3>
+                        <p>Expert-created video content explaining complex topics in simple terms. Visual learning made easy and engaging.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3>Study Materials</h3>
+                        <p>Comprehensive notes, reference books, and study guides prepared by experienced faculty members.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💡</div>
+                        <h3>Exam Tips & Strategies</h3>
+                        <p>Proven strategies and tips for exam preparation, time management, and effective study techniques.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔍</div>
+                        <h3>Easy Search & Filter</h3>
+                        <p>User-friendly interface with advanced search and filtering options to quickly find the resources you need.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Question Papers Section -->
+        <section id="question-papers" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Question Papers</h2>
+                    <p>Access previous years' question papers for better exam preparation</p>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="margin-bottom: 1.5rem; color: #333;">Select Course & Semester</h3>
+                    <form id="questionPaperForm">
+                        <div class="form-group">
+                            <label for="course-qp">Course</label>
+                            <select id="course-qp" required>
+                                <option value="">Select Course</option>
+                                <option value="co">Computer Engineering (CO)</option>
+                                <option value="if">Information Technology (IF)</option>
+                                <option value="ej">Electronics & Telecommunication (EJ)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester-qp">Semester</label>
+                            <select id="semester-qp" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">1st Semester</option>
+                                <option value="2">2nd Semester</option>
+                                <option value="3">3rd Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6">6th Semester</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Get Question Papers</button>
+                    </form>
+                </div>
+
+                <div id="questionPaperResults" class="resource-grid" style="display: none;">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Syllabus Section -->
+        <section id="syllabus" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Syllabus</h2>
+                    <p>Complete syllabus for all courses and semesters</p>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="margin-bottom: 1.5rem; color: #333;">Select Course & Semester</h3>
+                    <form id="syllabusForm">
+                        <div class="form-group">
+                            <label for="course-syllabus">Course</label>
+                            <select id="course-syllabus" required>
+                                <option value="">Select Course</option>
+                                <option value="co">Computer Engineering (CO)</option>
+                                <option value="if">Information Technology (IF)</option>
+                                <option value="ej">Electronics & Telecommunication (EJ)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester-syllabus">Semester</label>
+                            <select id="semester-syllabus" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">1st Semester</option>
+                                <option value="2">2nd Semester</option>
+                                <option value="3">3rd Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6">6th Semester</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Get Syllabus</button>
+                    </form>
+                </div>
+
+                <div id="syllabusResults" class="resource-grid" style="display: none;">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Section -->
+        <section id="videos" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Video Lectures</h2>
+                    <p>Learn with comprehensive video tutorials on important topics</p>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="margin-bottom: 1.5rem; color: #333;">Select Course & Semester</h3>
+                    <form id="videosForm">
+                        <div class="form-group">
+                            <label for="course-videos">Course</label>
+                            <select id="course-videos" required>
+                                <option value="">Select Course</option>
+                                <option value="co">Computer Engineering (CO)</option>
+                                <option value="if">Information Technology (IF)</option>
+                                <option value="ej">Electronics & Telecommunication (EJ)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester-videos">Semester</label>
+                            <select id="semester-videos" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">1st Semester</option>
+                                <option value="2">2nd Semester</option>
+                                <option value="3">3rd Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6">6th Semester</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Get Video Lectures</button>
+                    </form>
+                </div>
+
+                <div id="videosResults" class="resource-grid" style="display: none;">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Resources Section -->
+        <section id="study-resources" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Study Resources</h2>
+                    <p>Notes, reference materials, and comprehensive study guides</p>
+                </div>
+
+                <div class="form-container">
+                    <h3 style="margin-bottom: 1.5rem; color: #333;">Select Course & Semester</h3>
+                    <form id="studyResourcesForm">
+                        <div class="form-group">
+                            <label for="course-resources">Course</label>
+                            <select id="course-resources" required>
+                                <option value="">Select Course</option>
+                                <option value="co">Computer Engineering (CO)</option>
+                                <option value="if">Information Technology (IF)</option>
+                                <option value="ej">Electronics & Telecommunication (EJ)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester-resources">Semester</label>
+                            <select id="semester-resources" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">1st Semester</option>
+                                <option value="2">2nd Semester</option>
+                                <option value="3">3rd Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6">6th Semester</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Get Study Resources</button>
+                    </form>
+                </div>
+
+                <div id="studyResourcesResults" class="resource-grid" style="display: none;">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with us for any queries or suggestions</p>
+                </div>
+
+                <div class="form-container contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course">Course</label>
+                            <select id="course">
+                                <option value="">Select Course (Optional)</option>
+                                <option value="co">Computer Engineering (CO)</option>
+                                <option value="if">Information Technology (IF)</option>
+                                <option value="ej">Electronics & Telecommunication (EJ)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Please share your query, feedback, or suggestions..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #333; margin-bottom: 1rem;">Other Ways to Reach Us</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> info@msbtestudyhub.com</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Phone:</strong> +91 9876543210</p>
+                    <p><strong>Working Hours:</strong> Monday to Saturday, 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MSBTE Study Hub. All rights reserved. | Empowering diploma students across Maharashtra</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Sample data for different resources
+        const sampleResources = {
+            questionPapers: {
+                co: {
+                    1: [
+                        { name: 'Mathematics I - Summer 2023', type: 'PDF' },
+                        { name: 'Applied Physics - Winter 2023', type: 'PDF' },
+                        { name: 'Engineering Graphics - Summer 2022', type: 'PDF' }
+                    ],
+                    2: [
+                        { name: 'Mathematics II - Summer 2023', type: 'PDF' },
+                        { name: 'Applied Chemistry - Winter 2023', type: 'PDF' },
+                        { name: 'Computer Programming - Summer 2022', type: 'PDF' }
+                    ]
+                },
+                if: {
+                    1: [
+                        { name: 'Mathematics I - Summer 2023', type: 'PDF' },
+                        { name: 'Applied Physics - Winter 2023', type: 'PDF' },
+                        { name: 'Basic Electronics - Summer 2022', type: 'PDF' }
+                    ]
+                },
+                ej: {
+                    1: [
+                        { name: 'Mathematics I - Summer 2023', type: 'PDF' },
+                        { name: 'Applied Physics - Winter 2023', type: 'PDF' },
+                        { name: 'Electronic Devices - Summer 2022', type: 'PDF' }
+                    ]
+                }
+            },
+            syllabus: {
+                co: {
+                    1: [
+                        { name: 'Complete Syllabus - 1st Semester CO', type: 'PDF' },
+                        { name: 'Course Outcomes & Learning Objectives', type: 'PDF' },
+                        { name: 'Practical List - Lab Subjects', type: 'PDF' }
+                    ]
+                },
+                if: {
+                    1: [
+                        { name: 'Complete Syllabus - 1st Semester IF', type: 'PDF' },
+                        { name: 'Course Outcomes & Learning Objectives', type: 'PDF' }
+                    ]
+                },
+                ej: {
+                    1: [
+                        { name: 'Complete Syllabus - 1st Semester EJ', type: 'PDF' },
+                        { name: 'Course Outcomes & Learning Objectives', type: 'PDF' }
+                    ]
+                }
+            },
+            videos: {
+                co: {
+                    1: [
+                        { name: 'Mathematics I - Differential Calculus', type: 'Video', duration: '45 min' },
+                        { name: 'Applied Physics - Mechanics Fundamentals', type: 'Video', duration: '60 min' },
+                        { name: 'Engineering Graphics - Projections', type: 'Video', duration: '30 min' }
+                    ]
+                },
+                if: {
+                    1: [
+                        { name: 'Mathematics I - Differential Calculus', type: 'Video', duration: '45 min' },
+                        { name: 'Basic Electronics - Semiconductor Devices', type: 'Video', duration: '50 min' }
+                    ]
+                },
+                ej: {
+                    1: [
+                        { name: 'Mathematics I - Differential Calculus', type: 'Video', duration: '45 min' },
+                        { name: 'Electronic Devices - PN Junction', type: 'Video', duration: '40 min' }
+                    ]
+                }
+            },
+            studyResources: {
+                co: {
+                    1: [
+                        { name: 'Mathematics I - Complete Notes', type: 'PDF' },
+                        { name: 'Applied Physics - Reference Book', type: 'PDF' },
+                        { name: 'Programming Fundamentals - Study Guide', type: 'PDF' },
+                        { name: 'Engineering Graphics - Practice Sheets', type: 'PDF' }
+                    ]
+                },
+                if: {
+                    1: [
+                        { name: 'Mathematics I - Complete Notes', type: 'PDF' },
+                        { name: 'Basic Electronics - Reference Material', type: 'PDF' },
+                        { name: 'Digital Logic - Study Guide', type: 'PDF' }
+                    ]
+                },
+                ej: {
+                    1: [
+                        { name: 'Mathematics I - Complete Notes', type: 'PDF' },
+                        { name: 'Electronic Devices - Reference Book', type: 'PDF' },
+                        { name: 'Circuit Analysis - Practice Problems', type: 'PDF' }
+                    ]
+                }
+            }
+        };
+
+        // Generic function to handle form submissions and display resources
+        function handleResourceForm(formId, resourceType, resultContainerId) {
+            document.getElementById(formId).addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const course = this.querySelector('select[id*="course"]').value;
+                const semester = this.querySelector('select[id*="semester"]').value;
+                
+                if (!course || !semester) {
+                    alert('Please select both course and semester');
+                    return;
+                }
+                
+                displayResources(course, semester, resourceType, resultContainerId);
+            });
+        }
+
+        // Function to display resources based on selection
+        function displayResources(course, semester, resourceType, containerId) {
+            const container = document.getElementById(containerId);
+            const resources = sampleResources[resourceType][course] && sampleResources[resourceType][course][semester] || [];
+            
+            if (resources.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #333; margin-bottom: 1rem;">No Resources Found</h3>
+                        <p style="color: #666;">Resources for the selected course and semester will be available soon.</p>
+                    </div>
+                `;
+                container.style.display = 'block';
+                return;
+            }
+            
+            let html = '';
+            resources.forEach((resource, index) => {
+                html += `
+                    <div class="resource-card">
+                        <h3>${resource.name}</h3>
+                        <p>Type: ${resource.type}</p>
+                        ${resource.duration ? `<p>Duration: ${resource.duration}</p>` : ''}
+                        <div>
+                            <a href="#" class="download-btn" onclick="downloadResource('${resource.name}', '${resource.type}')">
+                                ${resource.type === 'Video' ? '📺 Watch' : '📥 Download'}
+                            </a>
+                            ${resource.type !== 'Video' ? '<a href="#" class="download-btn" onclick="previewResource(\'' + resource.name + '\')">👁️ Preview</a>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            container.style.display = 'grid';
+        }
+
+        // Function to simulate resource download
+        function downloadResource(name, type) {
+            alert(`Downloading: ${name}\nFile Type: ${type}\n\nThis is a demo. In a real application, this would download the actual file.`);
+        }
+
+        // Function to simulate resource preview
+        function previewResource(name) {
+            alert(`Opening preview for: ${name}\n\nThis is a demo. In a real application, this would open a preview window.`);
+        }
+
+        // Initialize form handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle resource forms
+            handleResourceForm('questionPaperForm', 'questionPapers', 'questionPaperResults');
+            handleResourceForm('syllabusForm', 'syllabus', 'syllabusResults');
+            handleResourceForm('videosForm', 'videos', 'videosResults');
+            handleResourceForm('studyResourcesForm', 'studyResources', 'studyResourcesResults');
+            
+            // Handle contact form
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !message) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                alert(`Thank you ${name}!\n\nYour message has been received. We'll get back to you at ${email} within 24 hours.\n\nThis is a demo contact form.`);
+                this.reset();
+            });
+        });
+
+        // Add some sample resources for demonstration
+        // Populate more semesters with dummy data
+        Object.keys(sampleResources).forEach(resourceType => {
+            Object.keys(sampleResources[resourceType]).forEach(course => {
+                for (let sem = 2; sem <= 6; sem++) {
+                    if (!sampleResources[resourceType][course][sem]) {
+                        sampleResources[resourceType][course][sem] = [];
+                        
+                        if (resourceType === 'questionPapers') {
+                            sampleResources[resourceType][course][sem] = [
+                                { name: `Subject A - Semester ${sem} - Summer 2023`, type: 'PDF' },
+                                { name: `Subject B - Semester ${sem} - Winter 2023`, type: 'PDF' },
+                                { name: `Subject C - Semester ${sem} - Summer 2022`, type: 'PDF' }
+                            ];
+                        } else if (resourceType === 'syllabus') {
+                            sampleResources[resourceType][course][sem] = [
+                                { name: `Complete Syllabus - ${sem}${sem === 1 ? 'st' : sem === 2 ? 'nd' : sem === 3 ? 'rd' : 'th'} Semester ${course.toUpperCase()}`, type: 'PDF' },
+                                { name: 'Course Outcomes & Learning Objectives', type: 'PDF' }
+                            ];
+                        } else if (resourceType === 'videos') {
+                            sampleResources[resourceType][course][sem] = [
+                                { name: `Core Subject - Semester ${sem} Fundamentals`, type: 'Video', duration: '45 min' },
+                                { name: `Advanced Topics - Semester ${sem}`, type: 'Video', duration: '60 min' },
+                                { name: `Practical Applications - Semester ${sem}`, type: 'Video', duration: '30 min' }
+                            ];
+                        } else if (resourceType === 'studyResources') {
+                            sampleResources[resourceType][course][sem] = [
+                                { name: `Complete Notes - Semester ${sem}`, type: 'PDF' },
+                                { name: `Reference Materials - Semester ${sem}`, type: 'PDF' },
+                                { name: `Practice Problems - Semester ${sem}`, type: 'PDF' }
+                            ];
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
